@@ -87,3 +87,16 @@ A vision rider's allowances and frequency limits MUST NOT be prorated when the r
 - **GIVEN** a member's prior medical plan vision benefit had used allowances in January–May
 - **WHEN** the new vision rider becomes effective on 2025-06-15
 - **THEN** those prior-year limits do not carry over and the member's allowances start fresh
+
+### Requirement: Eligibility file format for Fabrikam
+The weekly eligibility file sent to Fabrikam Vision Services MUST include group identifier, member identifiers, coverage effective dates, and dependent indicators. The file layout SHALL be mutually agreed between the vision rider program and Fabrikam Vision Services.
+
+#### Scenario: File includes required member data
+- **GIVEN** a weekly eligibility file is ready for Fabrikam Vision Services
+- **WHEN** the file is built with group ID, member ID, effective date, and dependent indicator
+- **THEN** the file format matches the agreed layout and can be transmitted
+
+#### Scenario: File layout mismatch
+- **GIVEN** the file was built to a previous layout version
+- **WHEN** Fabrikam Vision Services receives and processes the file
+- **THEN** the file is rejected due to format mismatch and must be rebuilt to the agreed layout
